@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div>
+        <input id="submitText" type="text">
+        <button id="btn">Submit</button>
+    </div>
+    <img src="#">
+  </div>
+<script>
+  const img = document.querySelector('img');
+  fetch('https://api.giphy.com/v1/gifs/translate?api_key=' + API_KEY + '&s=cats')
+    .then(function(response) {
+      return response.json();
+    })
+    .then(function(response) {
+      img.src = response.data.images.original.url;
+    });
+
+    let button = document.getElementById("btn");
+    let submitText = document.getElementById("submitText");
+
+    button.addEventListener("click", submit);
+
+    function submit() {
+          fetch('https://api.giphy.com/v1/gifs/translate?api_key= ' + API_KEY + ' + submitText.value');
+            .then(function(response) {
+              return response.json();
+            })
+            .then(function(response) {
+              img.src = response.data.images.original.url;
+            });
+            console.log(submitText.value);
+    }
+
+</script>
+
+</body>
+</html>
